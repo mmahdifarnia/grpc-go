@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package file_pb;
+option go_package = "github.com/visakm/grpc/protobuf/file_pb";
+
+import "google/protobuf/timestamp.proto";
+
+
+service FileRpc{
+  rpc Upload(stream FileUploadRequest) returns(FileUploadResponse);
+}
+
+
+message FileUploadRequest {
+  string file_name = 1;
+  bytes chunk = 2;
+}
+
+message FileUploadResponse {
+  string file_name = 1;
+  uint32 size = 2;
+}

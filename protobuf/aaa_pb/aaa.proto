@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package aaa_pb;
+option go_package = "github.com/visakm/grpc/protobuf/aaa_pb";
+
+import "google/protobuf/timestamp.proto";
+
+service AAAMicro {
+  rpc GetUser(GetUserInputPB) returns (UserPB);
+  rpc CreateUser(CreateUserInputPB) returns (UserPB);
+  rpc UpdateUser(UpdateUserInputPB) returns (UserPB);
+  rpc DeleteUser(DeleteUserInputPB) returns (UserPB);
+  rpc SignIn(SignInInputPB) returns (TokenPB);
+  rpc SignUp(SignUpInputPB) returns (TokenPB);
+  rpc RefreshToken(RefreshTokenInputPB) returns (TokenPB);
+}
+
+message UserPB {
+  string id = 1;
+  string username = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string email = 5;
+  FilePB avatar = 6;
+  AddressPB address = 7;
+}
+
+message FilePB {
+  string filepath = 1;
+  map<string, string> metadata = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message AddressPB {
+  string country = 1;
+  string city = 2;
+  string street = 3;
+  string postal_code = 4;
+}
+
+message TokenPB {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message GetUserInputPB {
+  string id = 1;
+}
+
+message CreateUserInputPB {
+  string username = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string email = 4;
+  string password = 5;
+  FilePB avatar = 6;
+  AddressPB address = 7;
+}
+
+message UpdateUserInputPB {
+  string id = 1;
+  string username = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string email = 5;
+  string password = 6;
+  FilePB avatar = 7;
+  AddressPB address = 8;
+}
+
+message DeleteUserInputPB {
+  string id = 1;
+}
+
+message SignInInputPB {
+  string email = 1;
+  string password = 2;
+}
+
+message SignUpInputPB {
+  string first_name = 2;
+  string last_name = 3;
+  string email = 4;
+  string password = 5;
+}
+
+message RefreshTokenInputPB {
+  string refresh_token = 1;
+}

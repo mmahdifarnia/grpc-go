@@ -1,0 +1,179 @@
+syntax = "proto3";
+
+package archetype_pb;
+option go_package = "github.com/visakm/grpc/protobuf/archetype_pb";
+
+import "google/protobuf/timestamp.proto";
+
+service ArchetypeMicro {
+  rpc GetArchetypes(GetArchetypesInputPB) returns (AllArchetypesPB);
+  rpc GetArchetype(GetArchetypeInputPB) returns (ArchetypePB);
+  rpc GetActiveQuiz(GetActiveQuizInputPB) returns (QuizPB);
+  rpc GetTakeQuiz(GetTakeQuizInputPB) returns (TakeQuizPB);
+  rpc CheckQuestion(CheckQuestionInputPB) returns (TakeQuizPB);
+  rpc StartQuiz(StartQuizInputPB) returns (TakeQuizPB);
+  // rpc FinishQuiz(FinishQuizInputPB) returns (TakeQuizPB);
+  rpc DownloadResult(DownloadResultInputPB) returns (ResultURLPB);
+}
+
+
+enum ArchetypeNamePB {
+  UNDEFINED = 0;
+  MIRROR = 1;
+  MAP = 2;
+  COLLECTIVEPHILE = 3;
+  LIMINAL_SWIMMER = 4;
+  SYMBOLIC_ARCHITECT = 5;
+  ECHO_WEAVER = 6;
+  SIGNAL_SPLITTER = 7;
+}
+
+message ShortArchetypePB {
+  string id = 1;
+  ArchetypeNamePB name = 2;
+  string mantra = 3;
+  repeated string signs = 4;
+  repeated string planets = 5;
+  repeated uint32 houses = 6;
+  string language = 7;
+}
+
+message AllArchetypesPB {
+  repeated ShortArchetypePB archetypes = 1;
+}
+
+message ArchetypePB {
+  string id = 1;
+  ArchetypeNamePB name = 2;
+  string mantra = 3;
+  repeated string signs = 4;
+  repeated string planets = 5;
+  repeated uint32 houses = 6;
+  string language = 7;
+  string title = 8;
+  string function = 9;
+  string core_symbol = 10;
+  string psychic_gift = 11;
+  repeated string shadow = 12;
+  string main_description = 13;
+  string theme = 14;
+  string inner_questions = 15;
+  string symbolic_suggestion = 16;
+  uint32 position = 17;
+  google.protobuf.Timestamp created_at = 18;
+  google.protobuf.Timestamp updated_at = 19;
+}
+
+enum ModeTypePB {
+  MODE_TYPE_UNSPECIFIED = 0;
+  MODE_TYPE_PRIMARY = 1;
+  MODE_TYPE_SUPPORTING = 2;
+  MODE_TYPE_SHADOW = 3;
+}
+
+message ModePB {
+  string id = 1;
+  string archetype_id = 2;
+  ModeTypePB type = 3;
+  string symbolic_task = 4;
+  string astrology = 5;
+  string description = 6;
+  ShortArchetypePB archetype = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message AnswerPB {
+  uint32 number = 1;
+  string text = 2;
+}
+
+message QuestionPB {
+  uint32 number = 1;
+  string title = 2;
+  string text = 3;
+  repeated AnswerPB answers = 4;
+}
+
+message QuizPB {
+  string id = 1;
+  string user_id = 2;
+  repeated QuestionPB questions = 3;
+  bool active = 4;
+  string version = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ResultURLPB {
+  string url = 1;
+}
+
+message OptionPB {
+  map<uint32, uint32> option = 1;
+}
+
+message TakeQuizPB {
+  string id = 1;
+  string quiz_id = 2;
+  string user_id = 3;
+  map<uint32, OptionPB> options = 4;
+  google.protobuf.Timestamp started_at = 5;
+  google.protobuf.Timestamp completed_at = 6;
+  ResultPB result = 7;
+}
+
+message GetArchetypesInputPB {}
+
+message GetArchetypeInputPB {
+  string id = 1;
+}
+
+message GetActiveQuizInputPB {}
+
+message GetTakeQuizInputPB {
+  string id = 1;
+}
+
+message CheckQuestionInputPB {
+  uint32 question_no = 1;
+  repeated AnswerInputPB answers = 2;
+  string take_quiz_id = 3;
+}
+
+message AnswerInputPB {
+  uint32 answer_no = 1;
+  uint32 intensity = 2;
+}
+
+message StartQuizInputPB {
+  string quiz_id = 1;
+  string user_id = 2;
+}
+
+// message FinishQuizInputPB {
+//   string take_quiz_id = 1;
+// }
+
+message DownloadResultInputPB {
+  string take_quiz_id = 1;
+}
+
+message FilePB {
+  string filepath = 1;
+  map<string, string> metadata = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message ResultPB {
+  string params_id = 2;
+  string primary_mode_id = 3;
+  string supporting_mode_id = 4;
+  string shadow_mode_id = 5;
+  ModePB primary_mode = 6;
+  ModePB supporting_mode = 7;
+  ModePB shadow_mode = 8;
+  FilePB pdf = 9;
+}
+
+
