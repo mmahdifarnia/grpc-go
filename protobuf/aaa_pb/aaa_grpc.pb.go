@@ -36,9 +36,9 @@ type AAAMicroClient interface {
 	CreateUser(ctx context.Context, in *CreateUserInputPB, opts ...grpc.CallOption) (*UserPB, error)
 	UpdateUser(ctx context.Context, in *UpdateUserInputPB, opts ...grpc.CallOption) (*UserPB, error)
 	DeleteUser(ctx context.Context, in *DeleteUserInputPB, opts ...grpc.CallOption) (*UserPB, error)
-	SignIn(ctx context.Context, in *SignInInputPB, opts ...grpc.CallOption) (*TokenPB, error)
-	SignUp(ctx context.Context, in *SignUpInputPB, opts ...grpc.CallOption) (*TokenPB, error)
-	RefreshToken(ctx context.Context, in *RefreshTokenInputPB, opts ...grpc.CallOption) (*TokenPB, error)
+	SignIn(ctx context.Context, in *SignInInputPB, opts ...grpc.CallOption) (*SignInOutputPB, error)
+	SignUp(ctx context.Context, in *SignUpInputPB, opts ...grpc.CallOption) (*SignUpOutputPB, error)
+	RefreshToken(ctx context.Context, in *RefreshTokenInputPB, opts ...grpc.CallOption) (*JwtTokenPB, error)
 }
 
 type aAAMicroClient struct {
@@ -89,9 +89,9 @@ func (c *aAAMicroClient) DeleteUser(ctx context.Context, in *DeleteUserInputPB, 
 	return out, nil
 }
 
-func (c *aAAMicroClient) SignIn(ctx context.Context, in *SignInInputPB, opts ...grpc.CallOption) (*TokenPB, error) {
+func (c *aAAMicroClient) SignIn(ctx context.Context, in *SignInInputPB, opts ...grpc.CallOption) (*SignInOutputPB, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TokenPB)
+	out := new(SignInOutputPB)
 	err := c.cc.Invoke(ctx, AAAMicro_SignIn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -99,9 +99,9 @@ func (c *aAAMicroClient) SignIn(ctx context.Context, in *SignInInputPB, opts ...
 	return out, nil
 }
 
-func (c *aAAMicroClient) SignUp(ctx context.Context, in *SignUpInputPB, opts ...grpc.CallOption) (*TokenPB, error) {
+func (c *aAAMicroClient) SignUp(ctx context.Context, in *SignUpInputPB, opts ...grpc.CallOption) (*SignUpOutputPB, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TokenPB)
+	out := new(SignUpOutputPB)
 	err := c.cc.Invoke(ctx, AAAMicro_SignUp_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -109,9 +109,9 @@ func (c *aAAMicroClient) SignUp(ctx context.Context, in *SignUpInputPB, opts ...
 	return out, nil
 }
 
-func (c *aAAMicroClient) RefreshToken(ctx context.Context, in *RefreshTokenInputPB, opts ...grpc.CallOption) (*TokenPB, error) {
+func (c *aAAMicroClient) RefreshToken(ctx context.Context, in *RefreshTokenInputPB, opts ...grpc.CallOption) (*JwtTokenPB, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TokenPB)
+	out := new(JwtTokenPB)
 	err := c.cc.Invoke(ctx, AAAMicro_RefreshToken_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -127,9 +127,9 @@ type AAAMicroServer interface {
 	CreateUser(context.Context, *CreateUserInputPB) (*UserPB, error)
 	UpdateUser(context.Context, *UpdateUserInputPB) (*UserPB, error)
 	DeleteUser(context.Context, *DeleteUserInputPB) (*UserPB, error)
-	SignIn(context.Context, *SignInInputPB) (*TokenPB, error)
-	SignUp(context.Context, *SignUpInputPB) (*TokenPB, error)
-	RefreshToken(context.Context, *RefreshTokenInputPB) (*TokenPB, error)
+	SignIn(context.Context, *SignInInputPB) (*SignInOutputPB, error)
+	SignUp(context.Context, *SignUpInputPB) (*SignUpOutputPB, error)
+	RefreshToken(context.Context, *RefreshTokenInputPB) (*JwtTokenPB, error)
 	mustEmbedUnimplementedAAAMicroServer()
 }
 
@@ -152,13 +152,13 @@ func (UnimplementedAAAMicroServer) UpdateUser(context.Context, *UpdateUserInputP
 func (UnimplementedAAAMicroServer) DeleteUser(context.Context, *DeleteUserInputPB) (*UserPB, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteUser not implemented")
 }
-func (UnimplementedAAAMicroServer) SignIn(context.Context, *SignInInputPB) (*TokenPB, error) {
+func (UnimplementedAAAMicroServer) SignIn(context.Context, *SignInInputPB) (*SignInOutputPB, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SignIn not implemented")
 }
-func (UnimplementedAAAMicroServer) SignUp(context.Context, *SignUpInputPB) (*TokenPB, error) {
+func (UnimplementedAAAMicroServer) SignUp(context.Context, *SignUpInputPB) (*SignUpOutputPB, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SignUp not implemented")
 }
-func (UnimplementedAAAMicroServer) RefreshToken(context.Context, *RefreshTokenInputPB) (*TokenPB, error) {
+func (UnimplementedAAAMicroServer) RefreshToken(context.Context, *RefreshTokenInputPB) (*JwtTokenPB, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RefreshToken not implemented")
 }
 func (UnimplementedAAAMicroServer) mustEmbedUnimplementedAAAMicroServer() {}

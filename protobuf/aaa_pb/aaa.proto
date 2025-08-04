@@ -10,9 +10,9 @@ service AAAMicro {
   rpc CreateUser(CreateUserInputPB) returns (UserPB);
   rpc UpdateUser(UpdateUserInputPB) returns (UserPB);
   rpc DeleteUser(DeleteUserInputPB) returns (UserPB);
-  rpc SignIn(SignInInputPB) returns (TokenPB);
-  rpc SignUp(SignUpInputPB) returns (TokenPB);
-  rpc RefreshToken(RefreshTokenInputPB) returns (TokenPB);
+  rpc SignIn(SignInInputPB) returns (SignInOutputPB);
+  rpc SignUp(SignUpInputPB) returns (SignUpOutputPB);
+  rpc RefreshToken(RefreshTokenInputPB) returns (JwtTokenPB);
 }
 
 message UserPB {
@@ -23,6 +23,8 @@ message UserPB {
   string email = 5;
   FilePB avatar = 6;
   AddressPB address = 7;
+  google.protobuf.Timestamp birth_date = 8;
+  google.protobuf.Timestamp cooldown_until = 9;
 }
 
 message FilePB {
@@ -38,7 +40,7 @@ message AddressPB {
   string postal_code = 4;
 }
 
-message TokenPB {
+message JwtTokenPB {
   string access_token = 1;
   string refresh_token = 2;
 }
@@ -55,6 +57,8 @@ message CreateUserInputPB {
   string password = 5;
   FilePB avatar = 6;
   AddressPB address = 7;
+  google.protobuf.Timestamp birth_date = 8;
+  google.protobuf.Timestamp cooldown_until = 9;
 }
 
 message UpdateUserInputPB {
@@ -66,6 +70,8 @@ message UpdateUserInputPB {
   string password = 6;
   FilePB avatar = 7;
   AddressPB address = 8;
+  google.protobuf.Timestamp birth_date = 9;
+  google.protobuf.Timestamp cooldown_until = 10;
 }
 
 message DeleteUserInputPB {
@@ -78,10 +84,20 @@ message SignInInputPB {
 }
 
 message SignUpInputPB {
-  string first_name = 2;
-  string last_name = 3;
-  string email = 4;
-  string password = 5;
+  string first_name = 1;
+  string last_name = 2;
+  string email = 3;
+  string password = 4;
+}
+
+message SignUpOutputPB {
+  UserPB user = 1;
+  JwtTokenPB token = 2;
+}
+
+message SignInOutputPB {
+  UserPB user = 1;
+  JwtTokenPB token = 2;
 }
 
 message RefreshTokenInputPB {

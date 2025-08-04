@@ -31,6 +31,8 @@ type UserPB struct {
 	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
 	Avatar        *FilePB                `protobuf:"bytes,6,opt,name=avatar,proto3" json:"avatar,omitempty"`
 	Address       *AddressPB             `protobuf:"bytes,7,opt,name=address,proto3" json:"address,omitempty"`
+	BirthDate     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=birth_date,json=birthDate,proto3" json:"birth_date,omitempty"`
+	CooldownUntil *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=cooldown_until,json=cooldownUntil,proto3" json:"cooldown_until,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -110,6 +112,20 @@ func (x *UserPB) GetAvatar() *FilePB {
 func (x *UserPB) GetAddress() *AddressPB {
 	if x != nil {
 		return x.Address
+	}
+	return nil
+}
+
+func (x *UserPB) GetBirthDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.BirthDate
+	}
+	return nil
+}
+
+func (x *UserPB) GetCooldownUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CooldownUntil
 	}
 	return nil
 }
@@ -242,7 +258,7 @@ func (x *AddressPB) GetPostalCode() string {
 	return ""
 }
 
-type TokenPB struct {
+type JwtTokenPB struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	RefreshToken  string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
@@ -250,20 +266,20 @@ type TokenPB struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TokenPB) Reset() {
-	*x = TokenPB{}
+func (x *JwtTokenPB) Reset() {
+	*x = JwtTokenPB{}
 	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TokenPB) String() string {
+func (x *JwtTokenPB) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TokenPB) ProtoMessage() {}
+func (*JwtTokenPB) ProtoMessage() {}
 
-func (x *TokenPB) ProtoReflect() protoreflect.Message {
+func (x *JwtTokenPB) ProtoReflect() protoreflect.Message {
 	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -275,19 +291,19 @@ func (x *TokenPB) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TokenPB.ProtoReflect.Descriptor instead.
-func (*TokenPB) Descriptor() ([]byte, []int) {
+// Deprecated: Use JwtTokenPB.ProtoReflect.Descriptor instead.
+func (*JwtTokenPB) Descriptor() ([]byte, []int) {
 	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *TokenPB) GetAccessToken() string {
+func (x *JwtTokenPB) GetAccessToken() string {
 	if x != nil {
 		return x.AccessToken
 	}
 	return ""
 }
 
-func (x *TokenPB) GetRefreshToken() string {
+func (x *JwtTokenPB) GetRefreshToken() string {
 	if x != nil {
 		return x.RefreshToken
 	}
@@ -347,6 +363,8 @@ type CreateUserInputPB struct {
 	Password      string                 `protobuf:"bytes,5,opt,name=password,proto3" json:"password,omitempty"`
 	Avatar        *FilePB                `protobuf:"bytes,6,opt,name=avatar,proto3" json:"avatar,omitempty"`
 	Address       *AddressPB             `protobuf:"bytes,7,opt,name=address,proto3" json:"address,omitempty"`
+	BirthDate     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=birth_date,json=birthDate,proto3" json:"birth_date,omitempty"`
+	CooldownUntil *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=cooldown_until,json=cooldownUntil,proto3" json:"cooldown_until,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -430,6 +448,20 @@ func (x *CreateUserInputPB) GetAddress() *AddressPB {
 	return nil
 }
 
+func (x *CreateUserInputPB) GetBirthDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.BirthDate
+	}
+	return nil
+}
+
+func (x *CreateUserInputPB) GetCooldownUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CooldownUntil
+	}
+	return nil
+}
+
 type UpdateUserInputPB struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -440,6 +472,8 @@ type UpdateUserInputPB struct {
 	Password      string                 `protobuf:"bytes,6,opt,name=password,proto3" json:"password,omitempty"`
 	Avatar        *FilePB                `protobuf:"bytes,7,opt,name=avatar,proto3" json:"avatar,omitempty"`
 	Address       *AddressPB             `protobuf:"bytes,8,opt,name=address,proto3" json:"address,omitempty"`
+	BirthDate     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=birth_date,json=birthDate,proto3" json:"birth_date,omitempty"`
+	CooldownUntil *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=cooldown_until,json=cooldownUntil,proto3" json:"cooldown_until,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -526,6 +560,20 @@ func (x *UpdateUserInputPB) GetAvatar() *FilePB {
 func (x *UpdateUserInputPB) GetAddress() *AddressPB {
 	if x != nil {
 		return x.Address
+	}
+	return nil
+}
+
+func (x *UpdateUserInputPB) GetBirthDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.BirthDate
+	}
+	return nil
+}
+
+func (x *UpdateUserInputPB) GetCooldownUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CooldownUntil
 	}
 	return nil
 }
@@ -628,10 +676,10 @@ func (x *SignInInputPB) GetPassword() string {
 
 type SignUpInputPB struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	FirstName     string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
-	LastName      string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
-	Email         string                 `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`
-	Password      string                 `protobuf:"bytes,5,opt,name=password,proto3" json:"password,omitempty"`
+	FirstName     string                 `protobuf:"bytes,1,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName      string                 `protobuf:"bytes,2,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Password      string                 `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -694,6 +742,110 @@ func (x *SignUpInputPB) GetPassword() string {
 	return ""
 }
 
+type SignUpOutputPB struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *UserPB                `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Token         *JwtTokenPB            `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignUpOutputPB) Reset() {
+	*x = SignUpOutputPB{}
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignUpOutputPB) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignUpOutputPB) ProtoMessage() {}
+
+func (x *SignUpOutputPB) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignUpOutputPB.ProtoReflect.Descriptor instead.
+func (*SignUpOutputPB) Descriptor() ([]byte, []int) {
+	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SignUpOutputPB) GetUser() *UserPB {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *SignUpOutputPB) GetToken() *JwtTokenPB {
+	if x != nil {
+		return x.Token
+	}
+	return nil
+}
+
+type SignInOutputPB struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *UserPB                `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Token         *JwtTokenPB            `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignInOutputPB) Reset() {
+	*x = SignInOutputPB{}
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignInOutputPB) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignInOutputPB) ProtoMessage() {}
+
+func (x *SignInOutputPB) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignInOutputPB.ProtoReflect.Descriptor instead.
+func (*SignInOutputPB) Descriptor() ([]byte, []int) {
+	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *SignInOutputPB) GetUser() *UserPB {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *SignInOutputPB) GetToken() *JwtTokenPB {
+	if x != nil {
+		return x.Token
+	}
+	return nil
+}
+
 type RefreshTokenInputPB struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
@@ -703,7 +855,7 @@ type RefreshTokenInputPB struct {
 
 func (x *RefreshTokenInputPB) Reset() {
 	*x = RefreshTokenInputPB{}
-	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[10]
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -715,7 +867,7 @@ func (x *RefreshTokenInputPB) String() string {
 func (*RefreshTokenInputPB) ProtoMessage() {}
 
 func (x *RefreshTokenInputPB) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[10]
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -728,7 +880,7 @@ func (x *RefreshTokenInputPB) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshTokenInputPB.ProtoReflect.Descriptor instead.
 func (*RefreshTokenInputPB) Descriptor() ([]byte, []int) {
-	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{10}
+	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RefreshTokenInputPB) GetRefreshToken() string {
@@ -742,7 +894,7 @@ var File_protobuf_aaa_pb_aaa_proto protoreflect.FileDescriptor
 
 const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\n" +
-	"\x19protobuf/aaa_pb/aaa.proto\x12\x06aaa_pb\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdb\x01\n" +
+	"\x19protobuf/aaa_pb/aaa.proto\x12\x06aaa_pb\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x02\n" +
 	"\x06UserPB\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1d\n" +
@@ -751,7 +903,10 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\tlast_name\x18\x04 \x01(\tR\blastName\x12\x14\n" +
 	"\x05email\x18\x05 \x01(\tR\x05email\x12&\n" +
 	"\x06avatar\x18\x06 \x01(\v2\x0e.aaa_pb.FilePBR\x06avatar\x12+\n" +
-	"\aaddress\x18\a \x01(\v2\x11.aaa_pb.AddressPBR\aaddress\"\xd6\x01\n" +
+	"\aaddress\x18\a \x01(\v2\x11.aaa_pb.AddressPBR\aaddress\x129\n" +
+	"\n" +
+	"birth_date\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tbirthDate\x12A\n" +
+	"\x0ecooldown_until\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\rcooldownUntil\"\xd6\x01\n" +
 	"\x06FilePB\x12\x1a\n" +
 	"\bfilepath\x18\x01 \x01(\tR\bfilepath\x128\n" +
 	"\bmetadata\x18\x02 \x03(\v2\x1c.aaa_pb.FilePB.MetadataEntryR\bmetadata\x129\n" +
@@ -765,12 +920,13 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\x04city\x18\x02 \x01(\tR\x04city\x12\x16\n" +
 	"\x06street\x18\x03 \x01(\tR\x06street\x12\x1f\n" +
 	"\vpostal_code\x18\x04 \x01(\tR\n" +
-	"postalCode\"Q\n" +
-	"\aTokenPB\x12!\n" +
+	"postalCode\"T\n" +
+	"\n" +
+	"JwtTokenPB\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12#\n" +
 	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\" \n" +
 	"\x0eGetUserInputPB\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\xf2\x01\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\xf0\x02\n" +
 	"\x11CreateUserInputPB\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1d\n" +
 	"\n" +
@@ -779,7 +935,10 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\x05email\x18\x04 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x05 \x01(\tR\bpassword\x12&\n" +
 	"\x06avatar\x18\x06 \x01(\v2\x0e.aaa_pb.FilePBR\x06avatar\x12+\n" +
-	"\aaddress\x18\a \x01(\v2\x11.aaa_pb.AddressPBR\aaddress\"\x82\x02\n" +
+	"\aaddress\x18\a \x01(\v2\x11.aaa_pb.AddressPBR\aaddress\x129\n" +
+	"\n" +
+	"birth_date\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tbirthDate\x12A\n" +
+	"\x0ecooldown_until\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\rcooldownUntil\"\x80\x03\n" +
 	"\x11UpdateUserInputPB\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1d\n" +
@@ -789,7 +948,11 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\x05email\x18\x05 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x06 \x01(\tR\bpassword\x12&\n" +
 	"\x06avatar\x18\a \x01(\v2\x0e.aaa_pb.FilePBR\x06avatar\x12+\n" +
-	"\aaddress\x18\b \x01(\v2\x11.aaa_pb.AddressPBR\aaddress\"#\n" +
+	"\aaddress\x18\b \x01(\v2\x11.aaa_pb.AddressPBR\aaddress\x129\n" +
+	"\n" +
+	"birth_date\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tbirthDate\x12A\n" +
+	"\x0ecooldown_until\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\rcooldownUntil\"#\n" +
 	"\x11DeleteUserInputPB\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"A\n" +
 	"\rSignInInputPB\x12\x14\n" +
@@ -797,12 +960,18 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"}\n" +
 	"\rSignUpInputPB\x12\x1d\n" +
 	"\n" +
-	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
-	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x14\n" +
-	"\x05email\x18\x04 \x01(\tR\x05email\x12\x1a\n" +
-	"\bpassword\x18\x05 \x01(\tR\bpassword\":\n" +
+	"first_name\x18\x01 \x01(\tR\tfirstName\x12\x1b\n" +
+	"\tlast_name\x18\x02 \x01(\tR\blastName\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1a\n" +
+	"\bpassword\x18\x04 \x01(\tR\bpassword\"^\n" +
+	"\x0eSignUpOutputPB\x12\"\n" +
+	"\x04user\x18\x01 \x01(\v2\x0e.aaa_pb.UserPBR\x04user\x12(\n" +
+	"\x05token\x18\x02 \x01(\v2\x12.aaa_pb.JwtTokenPBR\x05token\"^\n" +
+	"\x0eSignInOutputPB\x12\"\n" +
+	"\x04user\x18\x01 \x01(\v2\x0e.aaa_pb.UserPBR\x04user\x12(\n" +
+	"\x05token\x18\x02 \x01(\v2\x12.aaa_pb.JwtTokenPBR\x05token\":\n" +
 	"\x13RefreshTokenInputPB\x12#\n" +
-	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken2\x8a\x03\n" +
+	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken2\x9b\x03\n" +
 	"\bAAAMicro\x121\n" +
 	"\aGetUser\x12\x16.aaa_pb.GetUserInputPB\x1a\x0e.aaa_pb.UserPB\x127\n" +
 	"\n" +
@@ -810,10 +979,10 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\n" +
 	"UpdateUser\x12\x19.aaa_pb.UpdateUserInputPB\x1a\x0e.aaa_pb.UserPB\x127\n" +
 	"\n" +
-	"DeleteUser\x12\x19.aaa_pb.DeleteUserInputPB\x1a\x0e.aaa_pb.UserPB\x120\n" +
-	"\x06SignIn\x12\x15.aaa_pb.SignInInputPB\x1a\x0f.aaa_pb.TokenPB\x120\n" +
-	"\x06SignUp\x12\x15.aaa_pb.SignUpInputPB\x1a\x0f.aaa_pb.TokenPB\x12<\n" +
-	"\fRefreshToken\x12\x1b.aaa_pb.RefreshTokenInputPB\x1a\x0f.aaa_pb.TokenPBB(Z&github.com/visakm/grpc/protobuf/aaa_pbb\x06proto3"
+	"DeleteUser\x12\x19.aaa_pb.DeleteUserInputPB\x1a\x0e.aaa_pb.UserPB\x127\n" +
+	"\x06SignIn\x12\x15.aaa_pb.SignInInputPB\x1a\x16.aaa_pb.SignInOutputPB\x127\n" +
+	"\x06SignUp\x12\x15.aaa_pb.SignUpInputPB\x1a\x16.aaa_pb.SignUpOutputPB\x12?\n" +
+	"\fRefreshToken\x12\x1b.aaa_pb.RefreshTokenInputPB\x1a\x12.aaa_pb.JwtTokenPBB(Z&github.com/visakm/grpc/protobuf/aaa_pbb\x06proto3"
 
 var (
 	file_protobuf_aaa_pb_aaa_proto_rawDescOnce sync.Once
@@ -827,50 +996,62 @@ func file_protobuf_aaa_pb_aaa_proto_rawDescGZIP() []byte {
 	return file_protobuf_aaa_pb_aaa_proto_rawDescData
 }
 
-var file_protobuf_aaa_pb_aaa_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_protobuf_aaa_pb_aaa_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_protobuf_aaa_pb_aaa_proto_goTypes = []any{
 	(*UserPB)(nil),                // 0: aaa_pb.UserPB
 	(*FilePB)(nil),                // 1: aaa_pb.FilePB
 	(*AddressPB)(nil),             // 2: aaa_pb.AddressPB
-	(*TokenPB)(nil),               // 3: aaa_pb.TokenPB
+	(*JwtTokenPB)(nil),            // 3: aaa_pb.JwtTokenPB
 	(*GetUserInputPB)(nil),        // 4: aaa_pb.GetUserInputPB
 	(*CreateUserInputPB)(nil),     // 5: aaa_pb.CreateUserInputPB
 	(*UpdateUserInputPB)(nil),     // 6: aaa_pb.UpdateUserInputPB
 	(*DeleteUserInputPB)(nil),     // 7: aaa_pb.DeleteUserInputPB
 	(*SignInInputPB)(nil),         // 8: aaa_pb.SignInInputPB
 	(*SignUpInputPB)(nil),         // 9: aaa_pb.SignUpInputPB
-	(*RefreshTokenInputPB)(nil),   // 10: aaa_pb.RefreshTokenInputPB
-	nil,                           // 11: aaa_pb.FilePB.MetadataEntry
-	(*timestamppb.Timestamp)(nil), // 12: google.protobuf.Timestamp
+	(*SignUpOutputPB)(nil),        // 10: aaa_pb.SignUpOutputPB
+	(*SignInOutputPB)(nil),        // 11: aaa_pb.SignInOutputPB
+	(*RefreshTokenInputPB)(nil),   // 12: aaa_pb.RefreshTokenInputPB
+	nil,                           // 13: aaa_pb.FilePB.MetadataEntry
+	(*timestamppb.Timestamp)(nil), // 14: google.protobuf.Timestamp
 }
 var file_protobuf_aaa_pb_aaa_proto_depIdxs = []int32{
 	1,  // 0: aaa_pb.UserPB.avatar:type_name -> aaa_pb.FilePB
 	2,  // 1: aaa_pb.UserPB.address:type_name -> aaa_pb.AddressPB
-	11, // 2: aaa_pb.FilePB.metadata:type_name -> aaa_pb.FilePB.MetadataEntry
-	12, // 3: aaa_pb.FilePB.created_at:type_name -> google.protobuf.Timestamp
-	1,  // 4: aaa_pb.CreateUserInputPB.avatar:type_name -> aaa_pb.FilePB
-	2,  // 5: aaa_pb.CreateUserInputPB.address:type_name -> aaa_pb.AddressPB
-	1,  // 6: aaa_pb.UpdateUserInputPB.avatar:type_name -> aaa_pb.FilePB
-	2,  // 7: aaa_pb.UpdateUserInputPB.address:type_name -> aaa_pb.AddressPB
-	4,  // 8: aaa_pb.AAAMicro.GetUser:input_type -> aaa_pb.GetUserInputPB
-	5,  // 9: aaa_pb.AAAMicro.CreateUser:input_type -> aaa_pb.CreateUserInputPB
-	6,  // 10: aaa_pb.AAAMicro.UpdateUser:input_type -> aaa_pb.UpdateUserInputPB
-	7,  // 11: aaa_pb.AAAMicro.DeleteUser:input_type -> aaa_pb.DeleteUserInputPB
-	8,  // 12: aaa_pb.AAAMicro.SignIn:input_type -> aaa_pb.SignInInputPB
-	9,  // 13: aaa_pb.AAAMicro.SignUp:input_type -> aaa_pb.SignUpInputPB
-	10, // 14: aaa_pb.AAAMicro.RefreshToken:input_type -> aaa_pb.RefreshTokenInputPB
-	0,  // 15: aaa_pb.AAAMicro.GetUser:output_type -> aaa_pb.UserPB
-	0,  // 16: aaa_pb.AAAMicro.CreateUser:output_type -> aaa_pb.UserPB
-	0,  // 17: aaa_pb.AAAMicro.UpdateUser:output_type -> aaa_pb.UserPB
-	0,  // 18: aaa_pb.AAAMicro.DeleteUser:output_type -> aaa_pb.UserPB
-	3,  // 19: aaa_pb.AAAMicro.SignIn:output_type -> aaa_pb.TokenPB
-	3,  // 20: aaa_pb.AAAMicro.SignUp:output_type -> aaa_pb.TokenPB
-	3,  // 21: aaa_pb.AAAMicro.RefreshToken:output_type -> aaa_pb.TokenPB
-	15, // [15:22] is the sub-list for method output_type
-	8,  // [8:15] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	14, // 2: aaa_pb.UserPB.birth_date:type_name -> google.protobuf.Timestamp
+	14, // 3: aaa_pb.UserPB.cooldown_until:type_name -> google.protobuf.Timestamp
+	13, // 4: aaa_pb.FilePB.metadata:type_name -> aaa_pb.FilePB.MetadataEntry
+	14, // 5: aaa_pb.FilePB.created_at:type_name -> google.protobuf.Timestamp
+	1,  // 6: aaa_pb.CreateUserInputPB.avatar:type_name -> aaa_pb.FilePB
+	2,  // 7: aaa_pb.CreateUserInputPB.address:type_name -> aaa_pb.AddressPB
+	14, // 8: aaa_pb.CreateUserInputPB.birth_date:type_name -> google.protobuf.Timestamp
+	14, // 9: aaa_pb.CreateUserInputPB.cooldown_until:type_name -> google.protobuf.Timestamp
+	1,  // 10: aaa_pb.UpdateUserInputPB.avatar:type_name -> aaa_pb.FilePB
+	2,  // 11: aaa_pb.UpdateUserInputPB.address:type_name -> aaa_pb.AddressPB
+	14, // 12: aaa_pb.UpdateUserInputPB.birth_date:type_name -> google.protobuf.Timestamp
+	14, // 13: aaa_pb.UpdateUserInputPB.cooldown_until:type_name -> google.protobuf.Timestamp
+	0,  // 14: aaa_pb.SignUpOutputPB.user:type_name -> aaa_pb.UserPB
+	3,  // 15: aaa_pb.SignUpOutputPB.token:type_name -> aaa_pb.JwtTokenPB
+	0,  // 16: aaa_pb.SignInOutputPB.user:type_name -> aaa_pb.UserPB
+	3,  // 17: aaa_pb.SignInOutputPB.token:type_name -> aaa_pb.JwtTokenPB
+	4,  // 18: aaa_pb.AAAMicro.GetUser:input_type -> aaa_pb.GetUserInputPB
+	5,  // 19: aaa_pb.AAAMicro.CreateUser:input_type -> aaa_pb.CreateUserInputPB
+	6,  // 20: aaa_pb.AAAMicro.UpdateUser:input_type -> aaa_pb.UpdateUserInputPB
+	7,  // 21: aaa_pb.AAAMicro.DeleteUser:input_type -> aaa_pb.DeleteUserInputPB
+	8,  // 22: aaa_pb.AAAMicro.SignIn:input_type -> aaa_pb.SignInInputPB
+	9,  // 23: aaa_pb.AAAMicro.SignUp:input_type -> aaa_pb.SignUpInputPB
+	12, // 24: aaa_pb.AAAMicro.RefreshToken:input_type -> aaa_pb.RefreshTokenInputPB
+	0,  // 25: aaa_pb.AAAMicro.GetUser:output_type -> aaa_pb.UserPB
+	0,  // 26: aaa_pb.AAAMicro.CreateUser:output_type -> aaa_pb.UserPB
+	0,  // 27: aaa_pb.AAAMicro.UpdateUser:output_type -> aaa_pb.UserPB
+	0,  // 28: aaa_pb.AAAMicro.DeleteUser:output_type -> aaa_pb.UserPB
+	11, // 29: aaa_pb.AAAMicro.SignIn:output_type -> aaa_pb.SignInOutputPB
+	10, // 30: aaa_pb.AAAMicro.SignUp:output_type -> aaa_pb.SignUpOutputPB
+	3,  // 31: aaa_pb.AAAMicro.RefreshToken:output_type -> aaa_pb.JwtTokenPB
+	25, // [25:32] is the sub-list for method output_type
+	18, // [18:25] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_protobuf_aaa_pb_aaa_proto_init() }
@@ -884,7 +1065,7 @@ func file_protobuf_aaa_pb_aaa_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protobuf_aaa_pb_aaa_proto_rawDesc), len(file_protobuf_aaa_pb_aaa_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
