@@ -1490,6 +1490,94 @@ func (x *ResultPB) GetPdf() *FilePB {
 	return nil
 }
 
+type EmailResultInputPB struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TakeQuizId    string                 `protobuf:"bytes,1,opt,name=take_quiz_id,json=takeQuizId,proto3" json:"take_quiz_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EmailResultInputPB) Reset() {
+	*x = EmailResultInputPB{}
+	mi := &file_protobuf_archetype_pb_archetype_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EmailResultInputPB) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EmailResultInputPB) ProtoMessage() {}
+
+func (x *EmailResultInputPB) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_archetype_pb_archetype_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EmailResultInputPB.ProtoReflect.Descriptor instead.
+func (*EmailResultInputPB) Descriptor() ([]byte, []int) {
+	return file_protobuf_archetype_pb_archetype_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *EmailResultInputPB) GetTakeQuizId() string {
+	if x != nil {
+		return x.TakeQuizId
+	}
+	return ""
+}
+
+type BooleanPB struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BooleanPB) Reset() {
+	*x = BooleanPB{}
+	mi := &file_protobuf_archetype_pb_archetype_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BooleanPB) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BooleanPB) ProtoMessage() {}
+
+func (x *BooleanPB) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_archetype_pb_archetype_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BooleanPB.ProtoReflect.Descriptor instead.
+func (*BooleanPB) Descriptor() ([]byte, []int) {
+	return file_protobuf_archetype_pb_archetype_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *BooleanPB) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
 var File_protobuf_archetype_pb_archetype_proto protoreflect.FileDescriptor
 
 const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
@@ -1620,7 +1708,12 @@ const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
 	"\x0fsupporting_mode\x18\a \x01(\v2\x14.archetype_pb.ModePBR\x0esupportingMode\x125\n" +
 	"\vshadow_mode\x18\b \x01(\v2\x14.archetype_pb.ModePBR\n" +
 	"shadowMode\x12&\n" +
-	"\x03pdf\x18\t \x01(\v2\x14.archetype_pb.FilePBR\x03pdf*\x9d\x01\n" +
+	"\x03pdf\x18\t \x01(\v2\x14.archetype_pb.FilePBR\x03pdf\"6\n" +
+	"\x12EmailResultInputPB\x12 \n" +
+	"\ftake_quiz_id\x18\x01 \x01(\tR\n" +
+	"takeQuizId\"%\n" +
+	"\tBooleanPB\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess*\x9d\x01\n" +
 	"\x0fArchetypeNamePB\x12\r\n" +
 	"\tUNDEFINED\x10\x00\x12\n" +
 	"\n" +
@@ -1636,7 +1729,7 @@ const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
 	"\x15MODE_TYPE_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11MODE_TYPE_PRIMARY\x10\x01\x12\x18\n" +
 	"\x14MODE_TYPE_SUPPORTING\x10\x02\x12\x14\n" +
-	"\x10MODE_TYPE_SHADOW\x10\x032\xb0\x04\n" +
+	"\x10MODE_TYPE_SHADOW\x10\x032\xfa\x04\n" +
 	"\x0eArchetypeMicro\x12R\n" +
 	"\rGetArchetypes\x12\".archetype_pb.GetArchetypesInputPB\x1a\x1d.archetype_pb.AllArchetypesPB\x12L\n" +
 	"\fGetArchetype\x12!.archetype_pb.GetArchetypeInputPB\x1a\x19.archetype_pb.ArchetypePB\x12I\n" +
@@ -1644,7 +1737,8 @@ const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
 	"\vGetTakeQuiz\x12 .archetype_pb.GetTakeQuizInputPB\x1a\x18.archetype_pb.TakeQuizPB\x12M\n" +
 	"\rCheckQuestion\x12\".archetype_pb.CheckQuestionInputPB\x1a\x18.archetype_pb.TakeQuizPB\x12E\n" +
 	"\tStartQuiz\x12\x1e.archetype_pb.StartQuizInputPB\x1a\x18.archetype_pb.TakeQuizPB\x12P\n" +
-	"\x0eDownloadResult\x12#.archetype_pb.DownloadResultInputPB\x1a\x19.archetype_pb.ResultURLPBB.Z,github.com/visakm/grpc/protobuf/archetype_pbb\x06proto3"
+	"\x0eDownloadResult\x12#.archetype_pb.DownloadResultInputPB\x1a\x19.archetype_pb.ResultURLPB\x12H\n" +
+	"\vEmailResult\x12 .archetype_pb.EmailResultInputPB\x1a\x17.archetype_pb.BooleanPBB.Z,github.com/visakm/grpc/protobuf/archetype_pbb\x06proto3"
 
 var (
 	file_protobuf_archetype_pb_archetype_proto_rawDescOnce sync.Once
@@ -1659,7 +1753,7 @@ func file_protobuf_archetype_pb_archetype_proto_rawDescGZIP() []byte {
 }
 
 var file_protobuf_archetype_pb_archetype_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_protobuf_archetype_pb_archetype_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_protobuf_archetype_pb_archetype_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_protobuf_archetype_pb_archetype_proto_goTypes = []any{
 	(ArchetypeNamePB)(0),          // 0: archetype_pb.ArchetypeNamePB
 	(ModeTypePB)(0),               // 1: archetype_pb.ModeTypePB
@@ -1683,33 +1777,35 @@ var file_protobuf_archetype_pb_archetype_proto_goTypes = []any{
 	(*DownloadResultInputPB)(nil), // 19: archetype_pb.DownloadResultInputPB
 	(*FilePB)(nil),                // 20: archetype_pb.FilePB
 	(*ResultPB)(nil),              // 21: archetype_pb.ResultPB
-	nil,                           // 22: archetype_pb.OptionPB.OptionEntry
-	nil,                           // 23: archetype_pb.TakeQuizPB.OptionsEntry
-	nil,                           // 24: archetype_pb.FilePB.MetadataEntry
-	(*timestamppb.Timestamp)(nil), // 25: google.protobuf.Timestamp
+	(*EmailResultInputPB)(nil),    // 22: archetype_pb.EmailResultInputPB
+	(*BooleanPB)(nil),             // 23: archetype_pb.BooleanPB
+	nil,                           // 24: archetype_pb.OptionPB.OptionEntry
+	nil,                           // 25: archetype_pb.TakeQuizPB.OptionsEntry
+	nil,                           // 26: archetype_pb.FilePB.MetadataEntry
+	(*timestamppb.Timestamp)(nil), // 27: google.protobuf.Timestamp
 }
 var file_protobuf_archetype_pb_archetype_proto_depIdxs = []int32{
 	0,  // 0: archetype_pb.ShortArchetypePB.name:type_name -> archetype_pb.ArchetypeNamePB
 	2,  // 1: archetype_pb.AllArchetypesPB.archetypes:type_name -> archetype_pb.ShortArchetypePB
 	0,  // 2: archetype_pb.ArchetypePB.name:type_name -> archetype_pb.ArchetypeNamePB
-	25, // 3: archetype_pb.ArchetypePB.created_at:type_name -> google.protobuf.Timestamp
-	25, // 4: archetype_pb.ArchetypePB.updated_at:type_name -> google.protobuf.Timestamp
+	27, // 3: archetype_pb.ArchetypePB.created_at:type_name -> google.protobuf.Timestamp
+	27, // 4: archetype_pb.ArchetypePB.updated_at:type_name -> google.protobuf.Timestamp
 	1,  // 5: archetype_pb.ModePB.type:type_name -> archetype_pb.ModeTypePB
 	2,  // 6: archetype_pb.ModePB.archetype:type_name -> archetype_pb.ShortArchetypePB
-	25, // 7: archetype_pb.ModePB.created_at:type_name -> google.protobuf.Timestamp
-	25, // 8: archetype_pb.ModePB.updated_at:type_name -> google.protobuf.Timestamp
+	27, // 7: archetype_pb.ModePB.created_at:type_name -> google.protobuf.Timestamp
+	27, // 8: archetype_pb.ModePB.updated_at:type_name -> google.protobuf.Timestamp
 	6,  // 9: archetype_pb.QuestionPB.answers:type_name -> archetype_pb.AnswerPB
 	7,  // 10: archetype_pb.QuizPB.questions:type_name -> archetype_pb.QuestionPB
-	25, // 11: archetype_pb.QuizPB.created_at:type_name -> google.protobuf.Timestamp
-	25, // 12: archetype_pb.QuizPB.updated_at:type_name -> google.protobuf.Timestamp
-	22, // 13: archetype_pb.OptionPB.option:type_name -> archetype_pb.OptionPB.OptionEntry
-	23, // 14: archetype_pb.TakeQuizPB.options:type_name -> archetype_pb.TakeQuizPB.OptionsEntry
-	25, // 15: archetype_pb.TakeQuizPB.started_at:type_name -> google.protobuf.Timestamp
-	25, // 16: archetype_pb.TakeQuizPB.completed_at:type_name -> google.protobuf.Timestamp
+	27, // 11: archetype_pb.QuizPB.created_at:type_name -> google.protobuf.Timestamp
+	27, // 12: archetype_pb.QuizPB.updated_at:type_name -> google.protobuf.Timestamp
+	24, // 13: archetype_pb.OptionPB.option:type_name -> archetype_pb.OptionPB.OptionEntry
+	25, // 14: archetype_pb.TakeQuizPB.options:type_name -> archetype_pb.TakeQuizPB.OptionsEntry
+	27, // 15: archetype_pb.TakeQuizPB.started_at:type_name -> google.protobuf.Timestamp
+	27, // 16: archetype_pb.TakeQuizPB.completed_at:type_name -> google.protobuf.Timestamp
 	21, // 17: archetype_pb.TakeQuizPB.result:type_name -> archetype_pb.ResultPB
 	17, // 18: archetype_pb.CheckQuestionInputPB.answers:type_name -> archetype_pb.AnswerInputPB
-	24, // 19: archetype_pb.FilePB.metadata:type_name -> archetype_pb.FilePB.MetadataEntry
-	25, // 20: archetype_pb.FilePB.created_at:type_name -> google.protobuf.Timestamp
+	26, // 19: archetype_pb.FilePB.metadata:type_name -> archetype_pb.FilePB.MetadataEntry
+	27, // 20: archetype_pb.FilePB.created_at:type_name -> google.protobuf.Timestamp
 	5,  // 21: archetype_pb.ResultPB.primary_mode:type_name -> archetype_pb.ModePB
 	5,  // 22: archetype_pb.ResultPB.supporting_mode:type_name -> archetype_pb.ModePB
 	5,  // 23: archetype_pb.ResultPB.shadow_mode:type_name -> archetype_pb.ModePB
@@ -1722,15 +1818,17 @@ var file_protobuf_archetype_pb_archetype_proto_depIdxs = []int32{
 	16, // 30: archetype_pb.ArchetypeMicro.CheckQuestion:input_type -> archetype_pb.CheckQuestionInputPB
 	18, // 31: archetype_pb.ArchetypeMicro.StartQuiz:input_type -> archetype_pb.StartQuizInputPB
 	19, // 32: archetype_pb.ArchetypeMicro.DownloadResult:input_type -> archetype_pb.DownloadResultInputPB
-	3,  // 33: archetype_pb.ArchetypeMicro.GetArchetypes:output_type -> archetype_pb.AllArchetypesPB
-	4,  // 34: archetype_pb.ArchetypeMicro.GetArchetype:output_type -> archetype_pb.ArchetypePB
-	8,  // 35: archetype_pb.ArchetypeMicro.GetActiveQuiz:output_type -> archetype_pb.QuizPB
-	11, // 36: archetype_pb.ArchetypeMicro.GetTakeQuiz:output_type -> archetype_pb.TakeQuizPB
-	11, // 37: archetype_pb.ArchetypeMicro.CheckQuestion:output_type -> archetype_pb.TakeQuizPB
-	11, // 38: archetype_pb.ArchetypeMicro.StartQuiz:output_type -> archetype_pb.TakeQuizPB
-	9,  // 39: archetype_pb.ArchetypeMicro.DownloadResult:output_type -> archetype_pb.ResultURLPB
-	33, // [33:40] is the sub-list for method output_type
-	26, // [26:33] is the sub-list for method input_type
+	22, // 33: archetype_pb.ArchetypeMicro.EmailResult:input_type -> archetype_pb.EmailResultInputPB
+	3,  // 34: archetype_pb.ArchetypeMicro.GetArchetypes:output_type -> archetype_pb.AllArchetypesPB
+	4,  // 35: archetype_pb.ArchetypeMicro.GetArchetype:output_type -> archetype_pb.ArchetypePB
+	8,  // 36: archetype_pb.ArchetypeMicro.GetActiveQuiz:output_type -> archetype_pb.QuizPB
+	11, // 37: archetype_pb.ArchetypeMicro.GetTakeQuiz:output_type -> archetype_pb.TakeQuizPB
+	11, // 38: archetype_pb.ArchetypeMicro.CheckQuestion:output_type -> archetype_pb.TakeQuizPB
+	11, // 39: archetype_pb.ArchetypeMicro.StartQuiz:output_type -> archetype_pb.TakeQuizPB
+	9,  // 40: archetype_pb.ArchetypeMicro.DownloadResult:output_type -> archetype_pb.ResultURLPB
+	23, // 41: archetype_pb.ArchetypeMicro.EmailResult:output_type -> archetype_pb.BooleanPB
+	34, // [34:42] is the sub-list for method output_type
+	26, // [26:34] is the sub-list for method input_type
 	26, // [26:26] is the sub-list for extension type_name
 	26, // [26:26] is the sub-list for extension extendee
 	0,  // [0:26] is the sub-list for field type_name
@@ -1747,7 +1845,7 @@ func file_protobuf_archetype_pb_archetype_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protobuf_archetype_pb_archetype_proto_rawDesc), len(file_protobuf_archetype_pb_archetype_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   23,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

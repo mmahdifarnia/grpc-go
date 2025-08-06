@@ -19,13 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AAAMicro_GetUser_FullMethodName      = "/aaa_pb.AAAMicro/GetUser"
-	AAAMicro_CreateUser_FullMethodName   = "/aaa_pb.AAAMicro/CreateUser"
-	AAAMicro_UpdateUser_FullMethodName   = "/aaa_pb.AAAMicro/UpdateUser"
-	AAAMicro_DeleteUser_FullMethodName   = "/aaa_pb.AAAMicro/DeleteUser"
-	AAAMicro_SignIn_FullMethodName       = "/aaa_pb.AAAMicro/SignIn"
-	AAAMicro_SignUp_FullMethodName       = "/aaa_pb.AAAMicro/SignUp"
-	AAAMicro_RefreshToken_FullMethodName = "/aaa_pb.AAAMicro/RefreshToken"
+	AAAMicro_GetUser_FullMethodName        = "/aaa_pb.AAAMicro/GetUser"
+	AAAMicro_CreateUser_FullMethodName     = "/aaa_pb.AAAMicro/CreateUser"
+	AAAMicro_UpdateUser_FullMethodName     = "/aaa_pb.AAAMicro/UpdateUser"
+	AAAMicro_DeleteUser_FullMethodName     = "/aaa_pb.AAAMicro/DeleteUser"
+	AAAMicro_SignIn_FullMethodName         = "/aaa_pb.AAAMicro/SignIn"
+	AAAMicro_SignUp_FullMethodName         = "/aaa_pb.AAAMicro/SignUp"
+	AAAMicro_RefreshToken_FullMethodName   = "/aaa_pb.AAAMicro/RefreshToken"
+	AAAMicro_ForgetPassword_FullMethodName = "/aaa_pb.AAAMicro/ForgetPassword"
 )
 
 // AAAMicroClient is the client API for AAAMicro service.
@@ -39,6 +40,7 @@ type AAAMicroClient interface {
 	SignIn(ctx context.Context, in *SignInInputPB, opts ...grpc.CallOption) (*SignInOutputPB, error)
 	SignUp(ctx context.Context, in *SignUpInputPB, opts ...grpc.CallOption) (*SignUpOutputPB, error)
 	RefreshToken(ctx context.Context, in *RefreshTokenInputPB, opts ...grpc.CallOption) (*JwtTokenPB, error)
+	ForgetPassword(ctx context.Context, in *ForgetPasswordInputPB, opts ...grpc.CallOption) (*ForgetPasswordOutputPB, error)
 }
 
 type aAAMicroClient struct {
@@ -119,6 +121,16 @@ func (c *aAAMicroClient) RefreshToken(ctx context.Context, in *RefreshTokenInput
 	return out, nil
 }
 
+func (c *aAAMicroClient) ForgetPassword(ctx context.Context, in *ForgetPasswordInputPB, opts ...grpc.CallOption) (*ForgetPasswordOutputPB, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ForgetPasswordOutputPB)
+	err := c.cc.Invoke(ctx, AAAMicro_ForgetPassword_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AAAMicroServer is the server API for AAAMicro service.
 // All implementations must embed UnimplementedAAAMicroServer
 // for forward compatibility.
@@ -130,6 +142,7 @@ type AAAMicroServer interface {
 	SignIn(context.Context, *SignInInputPB) (*SignInOutputPB, error)
 	SignUp(context.Context, *SignUpInputPB) (*SignUpOutputPB, error)
 	RefreshToken(context.Context, *RefreshTokenInputPB) (*JwtTokenPB, error)
+	ForgetPassword(context.Context, *ForgetPasswordInputPB) (*ForgetPasswordOutputPB, error)
 	mustEmbedUnimplementedAAAMicroServer()
 }
 
@@ -160,6 +173,9 @@ func (UnimplementedAAAMicroServer) SignUp(context.Context, *SignUpInputPB) (*Sig
 }
 func (UnimplementedAAAMicroServer) RefreshToken(context.Context, *RefreshTokenInputPB) (*JwtTokenPB, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RefreshToken not implemented")
+}
+func (UnimplementedAAAMicroServer) ForgetPassword(context.Context, *ForgetPasswordInputPB) (*ForgetPasswordOutputPB, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ForgetPassword not implemented")
 }
 func (UnimplementedAAAMicroServer) mustEmbedUnimplementedAAAMicroServer() {}
 func (UnimplementedAAAMicroServer) testEmbeddedByValue()                  {}
@@ -308,6 +324,24 @@ func _AAAMicro_RefreshToken_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AAAMicro_ForgetPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ForgetPasswordInputPB)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AAAMicroServer).ForgetPassword(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AAAMicro_ForgetPassword_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AAAMicroServer).ForgetPassword(ctx, req.(*ForgetPasswordInputPB))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AAAMicro_ServiceDesc is the grpc.ServiceDesc for AAAMicro service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +376,10 @@ var AAAMicro_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RefreshToken",
 			Handler:    _AAAMicro_RefreshToken_Handler,
+		},
+		{
+			MethodName: "ForgetPassword",
+			Handler:    _AAAMicro_ForgetPassword_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

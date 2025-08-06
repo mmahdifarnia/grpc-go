@@ -12,8 +12,8 @@ service ArchetypeMicro {
   rpc GetTakeQuiz(GetTakeQuizInputPB) returns (TakeQuizPB);
   rpc CheckQuestion(CheckQuestionInputPB) returns (TakeQuizPB);
   rpc StartQuiz(StartQuizInputPB) returns (TakeQuizPB);
-  // rpc FinishQuiz(FinishQuizInputPB) returns (TakeQuizPB);
   rpc DownloadResult(DownloadResultInputPB) returns (ResultURLPB);
+  rpc EmailResult(EmailResultInputPB) returns (BooleanPB);
 }
 
 
@@ -176,4 +176,10 @@ message ResultPB {
   FilePB pdf = 9;
 }
 
+message EmailResultInputPB {
+  string take_quiz_id = 1;
+}
 
+message BooleanPB {
+  bool success = 1;
+}

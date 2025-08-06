@@ -890,6 +890,94 @@ func (x *RefreshTokenInputPB) GetRefreshToken() string {
 	return ""
 }
 
+type ForgetPasswordInputPB struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ForgetPasswordInputPB) Reset() {
+	*x = ForgetPasswordInputPB{}
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ForgetPasswordInputPB) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ForgetPasswordInputPB) ProtoMessage() {}
+
+func (x *ForgetPasswordInputPB) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ForgetPasswordInputPB.ProtoReflect.Descriptor instead.
+func (*ForgetPasswordInputPB) Descriptor() ([]byte, []int) {
+	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ForgetPasswordInputPB) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type ForgetPasswordOutputPB struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ForgetPasswordOutputPB) Reset() {
+	*x = ForgetPasswordOutputPB{}
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ForgetPasswordOutputPB) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ForgetPasswordOutputPB) ProtoMessage() {}
+
+func (x *ForgetPasswordOutputPB) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_aaa_pb_aaa_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ForgetPasswordOutputPB.ProtoReflect.Descriptor instead.
+func (*ForgetPasswordOutputPB) Descriptor() ([]byte, []int) {
+	return file_protobuf_aaa_pb_aaa_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ForgetPasswordOutputPB) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
 var File_protobuf_aaa_pb_aaa_proto protoreflect.FileDescriptor
 
 const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
@@ -971,7 +1059,11 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"\x04user\x18\x01 \x01(\v2\x0e.aaa_pb.UserPBR\x04user\x12(\n" +
 	"\x05token\x18\x02 \x01(\v2\x12.aaa_pb.JwtTokenPBR\x05token\":\n" +
 	"\x13RefreshTokenInputPB\x12#\n" +
-	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken2\x9b\x03\n" +
+	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\"-\n" +
+	"\x15ForgetPasswordInputPB\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"2\n" +
+	"\x16ForgetPasswordOutputPB\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\xec\x03\n" +
 	"\bAAAMicro\x121\n" +
 	"\aGetUser\x12\x16.aaa_pb.GetUserInputPB\x1a\x0e.aaa_pb.UserPB\x127\n" +
 	"\n" +
@@ -982,7 +1074,8 @@ const file_protobuf_aaa_pb_aaa_proto_rawDesc = "" +
 	"DeleteUser\x12\x19.aaa_pb.DeleteUserInputPB\x1a\x0e.aaa_pb.UserPB\x127\n" +
 	"\x06SignIn\x12\x15.aaa_pb.SignInInputPB\x1a\x16.aaa_pb.SignInOutputPB\x127\n" +
 	"\x06SignUp\x12\x15.aaa_pb.SignUpInputPB\x1a\x16.aaa_pb.SignUpOutputPB\x12?\n" +
-	"\fRefreshToken\x12\x1b.aaa_pb.RefreshTokenInputPB\x1a\x12.aaa_pb.JwtTokenPBB(Z&github.com/visakm/grpc/protobuf/aaa_pbb\x06proto3"
+	"\fRefreshToken\x12\x1b.aaa_pb.RefreshTokenInputPB\x1a\x12.aaa_pb.JwtTokenPB\x12O\n" +
+	"\x0eForgetPassword\x12\x1d.aaa_pb.ForgetPasswordInputPB\x1a\x1e.aaa_pb.ForgetPasswordOutputPBB(Z&github.com/visakm/grpc/protobuf/aaa_pbb\x06proto3"
 
 var (
 	file_protobuf_aaa_pb_aaa_proto_rawDescOnce sync.Once
@@ -996,39 +1089,41 @@ func file_protobuf_aaa_pb_aaa_proto_rawDescGZIP() []byte {
 	return file_protobuf_aaa_pb_aaa_proto_rawDescData
 }
 
-var file_protobuf_aaa_pb_aaa_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_protobuf_aaa_pb_aaa_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_protobuf_aaa_pb_aaa_proto_goTypes = []any{
-	(*UserPB)(nil),                // 0: aaa_pb.UserPB
-	(*FilePB)(nil),                // 1: aaa_pb.FilePB
-	(*AddressPB)(nil),             // 2: aaa_pb.AddressPB
-	(*JwtTokenPB)(nil),            // 3: aaa_pb.JwtTokenPB
-	(*GetUserInputPB)(nil),        // 4: aaa_pb.GetUserInputPB
-	(*CreateUserInputPB)(nil),     // 5: aaa_pb.CreateUserInputPB
-	(*UpdateUserInputPB)(nil),     // 6: aaa_pb.UpdateUserInputPB
-	(*DeleteUserInputPB)(nil),     // 7: aaa_pb.DeleteUserInputPB
-	(*SignInInputPB)(nil),         // 8: aaa_pb.SignInInputPB
-	(*SignUpInputPB)(nil),         // 9: aaa_pb.SignUpInputPB
-	(*SignUpOutputPB)(nil),        // 10: aaa_pb.SignUpOutputPB
-	(*SignInOutputPB)(nil),        // 11: aaa_pb.SignInOutputPB
-	(*RefreshTokenInputPB)(nil),   // 12: aaa_pb.RefreshTokenInputPB
-	nil,                           // 13: aaa_pb.FilePB.MetadataEntry
-	(*timestamppb.Timestamp)(nil), // 14: google.protobuf.Timestamp
+	(*UserPB)(nil),                 // 0: aaa_pb.UserPB
+	(*FilePB)(nil),                 // 1: aaa_pb.FilePB
+	(*AddressPB)(nil),              // 2: aaa_pb.AddressPB
+	(*JwtTokenPB)(nil),             // 3: aaa_pb.JwtTokenPB
+	(*GetUserInputPB)(nil),         // 4: aaa_pb.GetUserInputPB
+	(*CreateUserInputPB)(nil),      // 5: aaa_pb.CreateUserInputPB
+	(*UpdateUserInputPB)(nil),      // 6: aaa_pb.UpdateUserInputPB
+	(*DeleteUserInputPB)(nil),      // 7: aaa_pb.DeleteUserInputPB
+	(*SignInInputPB)(nil),          // 8: aaa_pb.SignInInputPB
+	(*SignUpInputPB)(nil),          // 9: aaa_pb.SignUpInputPB
+	(*SignUpOutputPB)(nil),         // 10: aaa_pb.SignUpOutputPB
+	(*SignInOutputPB)(nil),         // 11: aaa_pb.SignInOutputPB
+	(*RefreshTokenInputPB)(nil),    // 12: aaa_pb.RefreshTokenInputPB
+	(*ForgetPasswordInputPB)(nil),  // 13: aaa_pb.ForgetPasswordInputPB
+	(*ForgetPasswordOutputPB)(nil), // 14: aaa_pb.ForgetPasswordOutputPB
+	nil,                            // 15: aaa_pb.FilePB.MetadataEntry
+	(*timestamppb.Timestamp)(nil),  // 16: google.protobuf.Timestamp
 }
 var file_protobuf_aaa_pb_aaa_proto_depIdxs = []int32{
 	1,  // 0: aaa_pb.UserPB.avatar:type_name -> aaa_pb.FilePB
 	2,  // 1: aaa_pb.UserPB.address:type_name -> aaa_pb.AddressPB
-	14, // 2: aaa_pb.UserPB.birth_date:type_name -> google.protobuf.Timestamp
-	14, // 3: aaa_pb.UserPB.cooldown_until:type_name -> google.protobuf.Timestamp
-	13, // 4: aaa_pb.FilePB.metadata:type_name -> aaa_pb.FilePB.MetadataEntry
-	14, // 5: aaa_pb.FilePB.created_at:type_name -> google.protobuf.Timestamp
+	16, // 2: aaa_pb.UserPB.birth_date:type_name -> google.protobuf.Timestamp
+	16, // 3: aaa_pb.UserPB.cooldown_until:type_name -> google.protobuf.Timestamp
+	15, // 4: aaa_pb.FilePB.metadata:type_name -> aaa_pb.FilePB.MetadataEntry
+	16, // 5: aaa_pb.FilePB.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 6: aaa_pb.CreateUserInputPB.avatar:type_name -> aaa_pb.FilePB
 	2,  // 7: aaa_pb.CreateUserInputPB.address:type_name -> aaa_pb.AddressPB
-	14, // 8: aaa_pb.CreateUserInputPB.birth_date:type_name -> google.protobuf.Timestamp
-	14, // 9: aaa_pb.CreateUserInputPB.cooldown_until:type_name -> google.protobuf.Timestamp
+	16, // 8: aaa_pb.CreateUserInputPB.birth_date:type_name -> google.protobuf.Timestamp
+	16, // 9: aaa_pb.CreateUserInputPB.cooldown_until:type_name -> google.protobuf.Timestamp
 	1,  // 10: aaa_pb.UpdateUserInputPB.avatar:type_name -> aaa_pb.FilePB
 	2,  // 11: aaa_pb.UpdateUserInputPB.address:type_name -> aaa_pb.AddressPB
-	14, // 12: aaa_pb.UpdateUserInputPB.birth_date:type_name -> google.protobuf.Timestamp
-	14, // 13: aaa_pb.UpdateUserInputPB.cooldown_until:type_name -> google.protobuf.Timestamp
+	16, // 12: aaa_pb.UpdateUserInputPB.birth_date:type_name -> google.protobuf.Timestamp
+	16, // 13: aaa_pb.UpdateUserInputPB.cooldown_until:type_name -> google.protobuf.Timestamp
 	0,  // 14: aaa_pb.SignUpOutputPB.user:type_name -> aaa_pb.UserPB
 	3,  // 15: aaa_pb.SignUpOutputPB.token:type_name -> aaa_pb.JwtTokenPB
 	0,  // 16: aaa_pb.SignInOutputPB.user:type_name -> aaa_pb.UserPB
@@ -1040,15 +1135,17 @@ var file_protobuf_aaa_pb_aaa_proto_depIdxs = []int32{
 	8,  // 22: aaa_pb.AAAMicro.SignIn:input_type -> aaa_pb.SignInInputPB
 	9,  // 23: aaa_pb.AAAMicro.SignUp:input_type -> aaa_pb.SignUpInputPB
 	12, // 24: aaa_pb.AAAMicro.RefreshToken:input_type -> aaa_pb.RefreshTokenInputPB
-	0,  // 25: aaa_pb.AAAMicro.GetUser:output_type -> aaa_pb.UserPB
-	0,  // 26: aaa_pb.AAAMicro.CreateUser:output_type -> aaa_pb.UserPB
-	0,  // 27: aaa_pb.AAAMicro.UpdateUser:output_type -> aaa_pb.UserPB
-	0,  // 28: aaa_pb.AAAMicro.DeleteUser:output_type -> aaa_pb.UserPB
-	11, // 29: aaa_pb.AAAMicro.SignIn:output_type -> aaa_pb.SignInOutputPB
-	10, // 30: aaa_pb.AAAMicro.SignUp:output_type -> aaa_pb.SignUpOutputPB
-	3,  // 31: aaa_pb.AAAMicro.RefreshToken:output_type -> aaa_pb.JwtTokenPB
-	25, // [25:32] is the sub-list for method output_type
-	18, // [18:25] is the sub-list for method input_type
+	13, // 25: aaa_pb.AAAMicro.ForgetPassword:input_type -> aaa_pb.ForgetPasswordInputPB
+	0,  // 26: aaa_pb.AAAMicro.GetUser:output_type -> aaa_pb.UserPB
+	0,  // 27: aaa_pb.AAAMicro.CreateUser:output_type -> aaa_pb.UserPB
+	0,  // 28: aaa_pb.AAAMicro.UpdateUser:output_type -> aaa_pb.UserPB
+	0,  // 29: aaa_pb.AAAMicro.DeleteUser:output_type -> aaa_pb.UserPB
+	11, // 30: aaa_pb.AAAMicro.SignIn:output_type -> aaa_pb.SignInOutputPB
+	10, // 31: aaa_pb.AAAMicro.SignUp:output_type -> aaa_pb.SignUpOutputPB
+	3,  // 32: aaa_pb.AAAMicro.RefreshToken:output_type -> aaa_pb.JwtTokenPB
+	14, // 33: aaa_pb.AAAMicro.ForgetPassword:output_type -> aaa_pb.ForgetPasswordOutputPB
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
 	18, // [18:18] is the sub-list for extension type_name
 	18, // [18:18] is the sub-list for extension extendee
 	0,  // [0:18] is the sub-list for field type_name
@@ -1065,7 +1162,7 @@ func file_protobuf_aaa_pb_aaa_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protobuf_aaa_pb_aaa_proto_rawDesc), len(file_protobuf_aaa_pb_aaa_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -26,6 +26,7 @@ const (
 	ArchetypeMicro_CheckQuestion_FullMethodName  = "/archetype_pb.ArchetypeMicro/CheckQuestion"
 	ArchetypeMicro_StartQuiz_FullMethodName      = "/archetype_pb.ArchetypeMicro/StartQuiz"
 	ArchetypeMicro_DownloadResult_FullMethodName = "/archetype_pb.ArchetypeMicro/DownloadResult"
+	ArchetypeMicro_EmailResult_FullMethodName    = "/archetype_pb.ArchetypeMicro/EmailResult"
 )
 
 // ArchetypeMicroClient is the client API for ArchetypeMicro service.
@@ -38,8 +39,8 @@ type ArchetypeMicroClient interface {
 	GetTakeQuiz(ctx context.Context, in *GetTakeQuizInputPB, opts ...grpc.CallOption) (*TakeQuizPB, error)
 	CheckQuestion(ctx context.Context, in *CheckQuestionInputPB, opts ...grpc.CallOption) (*TakeQuizPB, error)
 	StartQuiz(ctx context.Context, in *StartQuizInputPB, opts ...grpc.CallOption) (*TakeQuizPB, error)
-	// rpc FinishQuiz(FinishQuizInputPB) returns (TakeQuizPB);
 	DownloadResult(ctx context.Context, in *DownloadResultInputPB, opts ...grpc.CallOption) (*ResultURLPB, error)
+	EmailResult(ctx context.Context, in *EmailResultInputPB, opts ...grpc.CallOption) (*BooleanPB, error)
 }
 
 type archetypeMicroClient struct {
@@ -120,6 +121,16 @@ func (c *archetypeMicroClient) DownloadResult(ctx context.Context, in *DownloadR
 	return out, nil
 }
 
+func (c *archetypeMicroClient) EmailResult(ctx context.Context, in *EmailResultInputPB, opts ...grpc.CallOption) (*BooleanPB, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BooleanPB)
+	err := c.cc.Invoke(ctx, ArchetypeMicro_EmailResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArchetypeMicroServer is the server API for ArchetypeMicro service.
 // All implementations must embed UnimplementedArchetypeMicroServer
 // for forward compatibility.
@@ -130,8 +141,8 @@ type ArchetypeMicroServer interface {
 	GetTakeQuiz(context.Context, *GetTakeQuizInputPB) (*TakeQuizPB, error)
 	CheckQuestion(context.Context, *CheckQuestionInputPB) (*TakeQuizPB, error)
 	StartQuiz(context.Context, *StartQuizInputPB) (*TakeQuizPB, error)
-	// rpc FinishQuiz(FinishQuizInputPB) returns (TakeQuizPB);
 	DownloadResult(context.Context, *DownloadResultInputPB) (*ResultURLPB, error)
+	EmailResult(context.Context, *EmailResultInputPB) (*BooleanPB, error)
 	mustEmbedUnimplementedArchetypeMicroServer()
 }
 
@@ -162,6 +173,9 @@ func (UnimplementedArchetypeMicroServer) StartQuiz(context.Context, *StartQuizIn
 }
 func (UnimplementedArchetypeMicroServer) DownloadResult(context.Context, *DownloadResultInputPB) (*ResultURLPB, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DownloadResult not implemented")
+}
+func (UnimplementedArchetypeMicroServer) EmailResult(context.Context, *EmailResultInputPB) (*BooleanPB, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EmailResult not implemented")
 }
 func (UnimplementedArchetypeMicroServer) mustEmbedUnimplementedArchetypeMicroServer() {}
 func (UnimplementedArchetypeMicroServer) testEmbeddedByValue()                        {}
@@ -310,6 +324,24 @@ func _ArchetypeMicro_DownloadResult_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ArchetypeMicro_EmailResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EmailResultInputPB)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ArchetypeMicroServer).EmailResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ArchetypeMicro_EmailResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ArchetypeMicroServer).EmailResult(ctx, req.(*EmailResultInputPB))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ArchetypeMicro_ServiceDesc is the grpc.ServiceDesc for ArchetypeMicro service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -344,6 +376,10 @@ var ArchetypeMicro_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DownloadResult",
 			Handler:    _ArchetypeMicro_DownloadResult_Handler,
+		},
+		{
+			MethodName: "EmailResult",
+			Handler:    _ArchetypeMicro_EmailResult_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
