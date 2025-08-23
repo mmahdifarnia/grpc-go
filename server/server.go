@@ -6,7 +6,7 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
-	"github.com/visakm/grpc/security"
+	"gitlab.testiny.ir/mirror-map/backend/grpc/security"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 )

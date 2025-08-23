@@ -1081,6 +1081,7 @@ func (*GetActiveQuizInputPB) Descriptor() ([]byte, []int) {
 type GetTakeQuizInputPB struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	WithResult    bool                   `protobuf:"varint,2,opt,name=with_result,json=withResult,proto3" json:"with_result,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1120,6 +1121,13 @@ func (x *GetTakeQuizInputPB) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+func (x *GetTakeQuizInputPB) GetWithResult() bool {
+	if x != nil {
+		return x.WithResult
+	}
+	return false
 }
 
 type CheckQuestionInputPB struct {
@@ -1236,8 +1244,7 @@ func (x *AnswerInputPB) GetIntensity() uint32 {
 
 type StartQuizInputPB struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	QuizId        string                 `protobuf:"bytes,1,opt,name=quiz_id,json=quizId,proto3" json:"quiz_id,omitempty"`
-	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1270,13 +1277,6 @@ func (x *StartQuizInputPB) ProtoReflect() protoreflect.Message {
 // Deprecated: Use StartQuizInputPB.ProtoReflect.Descriptor instead.
 func (*StartQuizInputPB) Descriptor() ([]byte, []int) {
 	return file_protobuf_archetype_pb_archetype_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *StartQuizInputPB) GetQuizId() string {
-	if x != nil {
-		return x.QuizId
-	}
-	return ""
 }
 
 func (x *StartQuizInputPB) GetUserId() string {
@@ -1673,9 +1673,11 @@ const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
 	"\x14GetArchetypesInputPB\"%\n" +
 	"\x13GetArchetypeInputPB\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x16\n" +
-	"\x14GetActiveQuizInputPB\"$\n" +
+	"\x14GetActiveQuizInputPB\"E\n" +
 	"\x12GetTakeQuizInputPB\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\x90\x01\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vwith_result\x18\x02 \x01(\bR\n" +
+	"withResult\"\x90\x01\n" +
 	"\x14CheckQuestionInputPB\x12\x1f\n" +
 	"\vquestion_no\x18\x01 \x01(\rR\n" +
 	"questionNo\x125\n" +
@@ -1684,10 +1686,9 @@ const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
 	"takeQuizId\"J\n" +
 	"\rAnswerInputPB\x12\x1b\n" +
 	"\tanswer_no\x18\x01 \x01(\rR\banswerNo\x12\x1c\n" +
-	"\tintensity\x18\x02 \x01(\rR\tintensity\"D\n" +
+	"\tintensity\x18\x02 \x01(\rR\tintensity\"+\n" +
 	"\x10StartQuizInputPB\x12\x17\n" +
-	"\aquiz_id\x18\x01 \x01(\tR\x06quizId\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\tR\x06userId\"9\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"9\n" +
 	"\x15DownloadResultInputPB\x12 \n" +
 	"\ftake_quiz_id\x18\x01 \x01(\tR\n" +
 	"takeQuizId\"\xdc\x01\n" +
@@ -1738,7 +1739,7 @@ const file_protobuf_archetype_pb_archetype_proto_rawDesc = "" +
 	"\rCheckQuestion\x12\".archetype_pb.CheckQuestionInputPB\x1a\x18.archetype_pb.TakeQuizPB\x12E\n" +
 	"\tStartQuiz\x12\x1e.archetype_pb.StartQuizInputPB\x1a\x18.archetype_pb.TakeQuizPB\x12P\n" +
 	"\x0eDownloadResult\x12#.archetype_pb.DownloadResultInputPB\x1a\x19.archetype_pb.ResultURLPB\x12H\n" +
-	"\vEmailResult\x12 .archetype_pb.EmailResultInputPB\x1a\x17.archetype_pb.BooleanPBB.Z,github.com/visakm/grpc/protobuf/archetype_pbb\x06proto3"
+	"\vEmailResult\x12 .archetype_pb.EmailResultInputPB\x1a\x17.archetype_pb.BooleanPBBAZ?gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/archetype_pbb\x06proto3"
 
 var (
 	file_protobuf_archetype_pb_archetype_proto_rawDescOnce sync.Once

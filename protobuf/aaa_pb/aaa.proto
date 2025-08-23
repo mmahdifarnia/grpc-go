@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package aaa_pb;
-option go_package = "github.com/visakm/grpc/protobuf/aaa_pb";
+option go_package = "gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb";
 
 import "google/protobuf/timestamp.proto";
 
@@ -14,6 +14,7 @@ service AAAMicro {
   rpc SignUp(SignUpInputPB) returns (SignUpOutputPB);
   rpc RefreshToken(RefreshTokenInputPB) returns (JwtTokenPB);
   rpc ForgetPassword(ForgetPasswordInputPB) returns (ForgetPasswordOutputPB);
+  rpc ResetPassword(ResetPasswordInputPB) returns (ResetPasswordOutputPB);
 }
 
 message UserPB {
@@ -110,5 +111,14 @@ message ForgetPasswordInputPB {
 }
 
 message ForgetPasswordOutputPB {
+  bool success = 1;
+}
+
+message ResetPasswordInputPB {
+  string password = 1;
+  string token = 2;
+}
+
+message ResetPasswordOutputPB {
   bool success = 1;
 }

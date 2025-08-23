@@ -1,9 +1,7 @@
 syntax = "proto3";
 
 package file_pb;
-option go_package = "github.com/visakm/grpc/protobuf/file_pb";
-
-import "google/protobuf/timestamp.proto";
+option go_package = "gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/file_pb";
 
 
 service FileRpc{

@@ -1,4 +1,4 @@
-module github.com/visakm/grpc
+module gitlab.testiny.ir/mirror-map/backend/grpc
 
 go 1.24.3
 

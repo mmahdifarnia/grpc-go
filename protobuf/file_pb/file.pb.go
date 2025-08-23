@@ -9,7 +9,6 @@ package file_pb
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	_ "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -130,7 +129,7 @@ var File_protobuf_file_pb_file_proto protoreflect.FileDescriptor
 
 const file_protobuf_file_pb_file_proto_rawDesc = "" +
 	"\n" +
-	"\x1bprotobuf/file_pb/file.proto\x12\afile_pb\x1a\x1fgoogle/protobuf/timestamp.proto\"F\n" +
+	"\x1bprotobuf/file_pb/file.proto\x12\afile_pb\"F\n" +
 	"\x11FileUploadRequest\x12\x1b\n" +
 	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x14\n" +
 	"\x05chunk\x18\x02 \x01(\fR\x05chunk\"E\n" +
@@ -138,7 +137,7 @@ const file_protobuf_file_pb_file_proto_rawDesc = "" +
 	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\rR\x04size2N\n" +
 	"\aFileRpc\x12C\n" +
-	"\x06Upload\x12\x1a.file_pb.FileUploadRequest\x1a\x1b.file_pb.FileUploadResponse(\x01B)Z'github.com/visakm/grpc/protobuf/file_pbb\x06proto3"
+	"\x06Upload\x12\x1a.file_pb.FileUploadRequest\x1a\x1b.file_pb.FileUploadResponse(\x01B<Z:gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/file_pbb\x06proto3"
 
 var (
 	file_protobuf_file_pb_file_proto_rawDescOnce sync.Once
